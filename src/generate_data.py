@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+from pathlib import Path
 
 np.random.seed(42)
 
@@ -120,7 +121,8 @@ df.loc[march_drop, "latency_ms"] *= 1.8
 df["revenue"] = df["revenue"].round(2)
 df["latency_ms"] = df["latency_ms"].round(0)
 
-output_path = "data/ad_delivery_data.csv"
+output_path = Path(__file__).resolve().parents[1] / "data" / "ad_delivery_data.csv"
+output_path.parent.mkdir(parents=True, exist_ok=True)
 
 df.to_csv(output_path, index=False)
 

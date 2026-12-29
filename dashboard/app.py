@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 
 
 # --------------------------------------------------
@@ -17,8 +18,9 @@ st.set_page_config(
 # LOAD DATA
 # --------------------------------------------------
 
-df = pd.read_csv("ad_delivery_data.csv")
-df["date"] = pd.to_datetime(df["date"])
+DATA_PATH = Path(__file__).resolve().parents[1] / "ad_delivery_data.csv"
+df = pd.read_csv(DATA_PATH)
+df["date"] = pd.to_datetime(df["date"], format="mixed").dt.normalize()
 
 
 # --------------------------------------------------
@@ -89,6 +91,10 @@ st.write(
 st.caption(
     f"Showing {len(filtered_df):,} records from {len(df):,} total records."
 )
+st.caption("Simulated advertising data; diagnostics are illustrative, not live revenue results.")
+if filtered_df.empty:
+    st.info("No records match these filters. Select at least one value in each filter.")
+    st.stop()
 
 
 # --------------------------------------------------

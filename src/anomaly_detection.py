@@ -3,6 +3,7 @@ import pandas as pd
 
 def detect_anomalies(file_path):
     df = pd.read_csv(file_path)
+    df["date"] = pd.to_datetime(df["date"], format="mixed").dt.normalize()
 
     # Calculate daily revenue
     daily_revenue = (
